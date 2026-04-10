@@ -39,13 +39,7 @@ class StackedLine(Line):
         """
         Display value and cumulation
         """
-        sum_ = serie.points[index][1]
-        if serie in self.series and (
-                self.stack_from_top
-                and self.series.index(serie) == self._order - 1
-                or not self.stack_from_top and self.series.index(serie) == 0):
-            return super(StackedLine, self)._value_format(value)
-        return '%s (+%s)' % (self._y_format(sum_), self._y_format(value))
+        pass
 
     def _fill(self, values):
         """Add extra values to fill the line"""

@@ -145,12 +145,6 @@ class Svg(object):
                 and not hasattr(getattr(self.graph.state, k), '__call__')
             )
 
-        def json_default(o):
-            if isinstance(o, (datetime, date)):
-                return o.isoformat()
-            if hasattr(o, 'to_dict'):
-                return o.to_dict()
-            return json.JSONEncoder().default(o)
 
         dct = get_js_dict()
         # Config adds

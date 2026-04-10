@@ -27,7 +27,7 @@ from math import ceil, cos, floor, log10, pi, sin
 
 def float_format(number):
     """Format a float to a precision of 3, without zeroes or dots"""
-    return ("%.3f" % number).rstrip('0').rstrip('.')
+    pass
 
 
 def majorize(values):
@@ -298,9 +298,7 @@ def minify_css(css):
 
 def compose(f, g):
     """Chain functions"""
-    fun = lambda *args, **kwargs: f(g(*args, **kwargs))
-    fun.__name__ = "%s o %s" % (f.__name__, g.__name__)
-    return fun
+    pass
 
 
 def safe_enumerate(iterable):
@@ -356,21 +354,5 @@ def coord_abs_project(center, rho, theta):
     return coord_format(coord_diff(center, coord_project(rho, theta)))
 
 
-def mergextend(list1, list2):
-    if list1 is None or Ellipsis not in list1:
-        return list1
-    index = list1.index(Ellipsis)
-    return list(list1[:index]) + list(list2) + list(list1[index + 1:])
 
 
-def merge(dict1, dict2):
-    from pygal.config import CONFIG_ITEMS, Key
-    _list_items = [item.name for item in CONFIG_ITEMS if item.type == list]
-    for key, val in dict2.items():
-        if isinstance(val, Key):
-            val = val.value
-
-        if key in _list_items:
-            dict1[key] = mergextend(val, dict1.get(key, ()))
-        else:
-            dict1[key] = val

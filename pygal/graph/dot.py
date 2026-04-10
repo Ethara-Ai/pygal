@@ -113,15 +113,12 @@ class Dot(Graph):
     @cached_property
     def _values(self):
         """Getter for series values (flattened)"""
-        return [abs(val) for val in super(Dot, self)._values if val != 0]
+        pass
 
     @cached_property
     def _max(self):
         """Getter for the maximum series value"""
-        return (
-            self.range[1] if (self.range and self.range[1] is not None) else
-            (max(map(abs, self._values)) if self._values else None)
-        )
+        pass
 
     def _plot(self):
         """Plot all dots for series"""

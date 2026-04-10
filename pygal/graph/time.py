@@ -30,49 +30,32 @@ from pygal.graph.xy import XY
 
 def datetime_to_timestamp(x):
     """Convert a datetime into a utc float timestamp"""
-    if isinstance(x, datetime):
-        return timestamp(x)
-    return x
+    pass
 
 
 def datetime_to_time(x):
     """Convert a datetime into a time"""
-    if isinstance(x, datetime):
-        return x.time()
-    return x
+    pass
 
 
 def date_to_datetime(x):
     """Convert a date into a datetime"""
-    if not isinstance(x, datetime) and isinstance(x, date):
-        return datetime.combine(x, time())
-    return x
+    pass
 
 
 def time_to_datetime(x):
     """Convert a time into a datetime"""
-    if isinstance(x, time):
-        return datetime.combine(date(1970, 1, 1), x)
-    return x
+    pass
 
 
 def timedelta_to_seconds(x):
     """Convert a timedelta into an amount of seconds"""
-    if isinstance(x, timedelta):
-        return x.total_seconds()
-    return x
+    pass
 
 
 def time_to_seconds(x):
     """Convert a time in a seconds sum"""
-    if isinstance(x, time):
-        return ((((x.hour * 60) + x.minute) * 60 + x.second) * 10**6 +
-                x.microsecond) / 10**6
-
-    if isinstance(x, str):
-        return x
-    # Clamp to valid time
-    return x and max(0, min(x, 24 * 3600 - 10**-6))
+    pass
 
 
 def seconds_to_time(x):
@@ -97,9 +80,6 @@ class DateTimeLine(XY):
     def _x_format(self):
         """Return the value formatter for this graph"""
 
-        def datetime_to_str(x):
-            dt = datetime.utcfromtimestamp(x)
-            return self.x_value_formatter(dt)
 
         return datetime_to_str
 
@@ -111,9 +91,6 @@ class DateLine(DateTimeLine):
     def _x_format(self):
         """Return the value formatter for this graph"""
 
-        def date_to_str(x):
-            d = datetime.utcfromtimestamp(x).date()
-            return self.x_value_formatter(d)
 
         return date_to_str
 
@@ -127,9 +104,6 @@ class TimeLine(DateTimeLine):
     def _x_format(self):
         """Return the value formatter for this graph"""
 
-        def date_to_str(x):
-            t = seconds_to_time(x)
-            return self.x_value_formatter(t)
 
         return date_to_str
 
@@ -143,8 +117,5 @@ class TimeDeltaLine(XY):
     def _x_format(self):
         """Return the value formatter for this graph"""
 
-        def timedelta_to_str(x):
-            td = timedelta(seconds=x)
-            return self.x_value_formatter(td)
 
         return timedelta_to_str

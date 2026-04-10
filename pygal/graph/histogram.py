@@ -33,31 +33,22 @@ class Histogram(Dual, Bar):
     @cached_property
     def _values(self):
         """Getter for secondary series values (flattened)"""
-        return self.yvals
+        pass
 
     @cached_property
     def _secondary_values(self):
         """Getter for secondary series values (flattened)"""
-        return [
-            val[0] for serie in self.secondary_series for val in serie.values
-            if val[0] is not None
-        ]
+        pass
 
     @cached_property
     def xvals(self):
         """All x values"""
-        return [
-            val for serie in self.all_series for dval in serie.values
-            for val in dval[1:3] if val is not None
-        ]
+        pass
 
     @cached_property
     def yvals(self):
         """All y values"""
-        return [
-            val[0] for serie in self.series for val in serie.values
-            if val[0] is not None
-        ]
+        pass
 
     def _bar(self, serie, parent, x0, x1, y, i, zero, secondary=False):
         """Internal bar drawing function"""

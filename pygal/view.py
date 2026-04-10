@@ -71,61 +71,56 @@ class Box(object):
     @property
     def xmin(self):
         """X minimum getter"""
-        return self._xmin
+        pass
 
     @xmin.setter
     def xmin(self, value):
         """X minimum setter"""
-        if value is not None:
-            self._xmin = value
+        pass
 
     @property
     def ymin(self):
         """Y minimum getter"""
-        return self._ymin
+        pass
 
     @ymin.setter
     def ymin(self, value):
         """Y minimum setter"""
-        if value is not None:
-            self._ymin = value
+        pass
 
     @property
     def xmax(self):
         """X maximum getter"""
-        return self._xmax
+        pass
 
     @xmax.setter
     def xmax(self, value):
         """X maximum setter"""
-        if value is not None:
-            self._xmax = value
+        pass
 
     @property
     def ymax(self):
         """Y maximum getter"""
-        return self._ymax
+        pass
 
     @ymax.setter
     def ymax(self, value):
         """Y maximum setter"""
-        if value or self.ymin:
-            self._ymax = value
+        pass
 
     @property
     def width(self):
         """Helper for box width"""
-        return self.xmax - self.xmin
+        pass
 
     @property
     def height(self):
         """Helper for box height"""
-        return self.ymax - self.ymin
+        pass
 
     def swap(self):
         """Return the box (for horizontal graphs)"""
-        self.xmin, self.ymin = self.ymin, self.xmin
-        self.xmax, self.ymax = self.ymax, self.xmax
+        pass
 
     def fix(self, with_margin=True):
         """Correct box when no values and take margin in account"""

@@ -43,8 +43,7 @@ class PublicApi(BaseGraph):
 
     def add_xml_filter(self, callback):
         """Add an xml filter for in tree post processing"""
-        self.xml_filters.append(callback)
-        return self
+        pass
 
     def render(self, is_unicode=False, **kwargs):
         """Render the graph, and return the svg string"""
@@ -66,12 +65,7 @@ class PublicApi(BaseGraph):
 
     def render_table(self, **kwargs):
         """Render the data as a html table"""
-        # Import here to avoid lxml import
-        try:
-            from pygal.table import Table
-        except ImportError:
-            raise ImportError('You must install lxml to use render table')
-        return Table(self).render(**kwargs)
+        pass
 
     def render_pyquery(self, **kwargs):
         """Render the graph, and return a pyquery wrapped tree"""
@@ -89,81 +83,28 @@ class PublicApi(BaseGraph):
 
     def render_response(self, **kwargs):
         """Render the graph, and return a Flask response"""
-        from flask import Response
-        return Response(self.render(**kwargs), mimetype='image/svg+xml')
+        pass
 
     def render_django_response(self, **kwargs):
         """Render the graph, and return a Django response"""
-        from django.http import HttpResponse
-        return HttpResponse(
-            self.render(**kwargs), content_type='image/svg+xml'
-        )
+        pass
 
     def render_data_uri(self, **kwargs):
         """Output a base 64 encoded data uri"""
-        # Force protocol as data uri have none
-        kwargs.setdefault('force_uri_protocol', 'https')
-        return "data:image/svg+xml;charset=utf-8;base64,%s" % (
-            base64.b64encode(self.render(**kwargs)
-                             ).decode('utf-8').replace('\n', '')
-        )
+        pass
 
     def render_to_file(self, filename, **kwargs):
         """Render the graph, and write it to filename"""
-        with io.open(filename, 'w', encoding='utf-8') as f:
-            f.write(self.render(is_unicode=True, **kwargs))
+        pass
 
     def render_to_png(self, filename=None, dpi=72, **kwargs):
         """Render the graph, convert it to png and write it to filename"""
-        import cairosvg
-        return cairosvg.svg2png(
-            bytestring=self.render(**kwargs), write_to=filename, dpi=dpi
-        )
+        pass
 
     def render_sparktext(self, relative_to=None):
         """Make a mini text sparkline from chart"""
-        bars = '▁▂▃▄▅▆▇█'
-        if len(self.raw_series) == 0:
-            return ''
-        values = list(self.raw_series[0][0])
-        if len(values) == 0:
-            return ''
-
-        chart = ''
-        values = list(map(lambda x: max(x, 0), values))
-
-        vmax = max(values)
-        if relative_to is None:
-            relative_to = min(values)
-
-        if (vmax - relative_to) == 0:
-            chart = bars[0] * len(values)
-            return chart
-
-        divisions = len(bars) - 1
-        for value in values:
-            chart += bars[int(
-                divisions * (value - relative_to) / (vmax - relative_to)
-            )]
-        return chart
+        pass
 
     def render_sparkline(self, **kwargs):
         """Render a sparkline"""
-        spark_options = dict(
-            width=200,
-            height=50,
-            show_dots=False,
-            show_legend=False,
-            show_x_labels=False,
-            show_y_labels=False,
-            spacing=0,
-            margin=5,
-            min_scale=1,
-            max_scale=2,
-            explicit_size=True,
-            no_data_text='',
-            js=(),
-            classes=(Ellipsis, 'pygal-sparkline'),
-        )
-        spark_options.update(kwargs)
-        return self.render(**spark_options)
+        pass

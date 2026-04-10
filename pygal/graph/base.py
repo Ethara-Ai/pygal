@@ -228,8 +228,8 @@ class BaseGraph(object):
 
     def _repr_svg_(self):
         """Display svg in IPython notebook"""
-        return self.render(disable_xml_declaration=True)
+        pass
 
     def _repr_png_(self):
         """Display png in IPython notebook"""
-        return self.render_to_png()
+        pass

@@ -27,9 +27,7 @@ from __future__ import division
 
 def normalize_float(f):
     """Round float errors"""
-    if abs(f - round(f)) < .0000000000001:
-        return round(f)
-    return f
+    pass
 
 
 def rgb_to_hsl(r, g, b):
@@ -72,15 +70,6 @@ def hsl_to_rgb(h, s, l):
     m2 = l * (s + 1) if l <= .5 else l + s - l * s
     m1 = 2 * l - m2
 
-    def h_to_rgb(h):
-        h = h % 1
-        if 6 * h < 1:
-            return m1 + 6 * h * (m2 - m1)
-        if 2 * h < 1:
-            return m2
-        if 3 * h < 2:
-            return m1 + 6 * (2 / 3 - h) * (m2 - m1)
-        return m1
 
     r, g, b = map(
         lambda x: round(x * 255), map(h_to_rgb, (h + 1 / 3, h, h - 1 / 3))
@@ -185,17 +174,17 @@ def adjust(color, attribute, percent):
 
 def rotate(color, percent):
     """Rotate a color by changing its hue value by percent"""
-    return adjust(color, 0, percent)
+    pass
 
 
 def saturate(color, percent):
     """Saturate a color by increasing its saturation by percent"""
-    return adjust(color, 1, percent)
+    pass
 
 
 def desaturate(color, percent):
     """Desaturate a color by decreasing its saturation by percent"""
-    return adjust(color, 1, -percent)
+    pass
 
 
 def lighten(color, percent):

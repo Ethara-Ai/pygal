@@ -122,28 +122,15 @@ class Style(object):
 
         def color(tupl):
             """Make a color css"""
-            return ((
-                '%s.color-{0}, %s.color-{0} a:visited {{\n'
-                '  stroke: {1};\n'
-                '  fill: {1};\n'
-                '}}\n'
-            ) % (prefix, prefix)).format(*tupl)
+            pass
 
         def value_color(tupl):
             """Make a value color css"""
-            return ((
-                '%s .text-overlay .color-{0} text {{\n'
-                '  fill: {1};\n'
-                '}}\n'
-            ) % (prefix, )).format(*tupl)
+            pass
 
         def ci_color(tupl):
             """Make a value color css"""
-            if not tupl[1]:
-                return ''
-            return (('%s .color-{0} .ci {{\n'
-                     '  stroke: {1};\n'
-                     '}}\n') % (prefix, )).format(*tupl)
+            pass
 
         if len(self.colors) < len_:
             missing = len_ - len(self.colors)
@@ -490,9 +477,6 @@ class ParametricStyleBase(Style):
             }
             max_ = violency[self._op]
 
-        def modifier(index):
-            percent = max_ * index / (step - 1)
-            return getattr(colors, self._op)(color, percent)
 
         self.colors = list(map(modifier, range(0, max(2, step))))
 

@@ -46,12 +46,7 @@ class Radar(Line):
     @cached_property
     def _values(self):
         """Getter for series values (flattened)"""
-        if self.interpolate:
-            return [
-                val[0] for serie in self.series for val in serie.interpolated
-            ]
-        else:
-            return super(Line, self)._values
+        pass
 
     def _set_view(self):
         """Assign a view to current graph"""

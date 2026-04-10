@@ -22,31 +22,19 @@ from decimal import Decimal
 
 def positive(x):
     """Return zero if value is negative"""
-    if x is None:
-        return
-    if isinstance(x, str):
-        return x
-    if x < 0:
-        return 0
-    return x
+    pass
 
 
 def not_zero(x):
     """Return None if value is zero"""
-    if x == 0:
-        return
-    return x
+    pass
 
 
 def none_to_zero(x):
     """Return 0 if value is None"""
-    if x is None:
-        return 0
-    return x
+    pass
 
 
 def decimal_to_float(x):
     """Cast Decimal values to float"""
-    if isinstance(x, Decimal):
-        return float(x)
-    return x
+    pass

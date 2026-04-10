@@ -30,7 +30,7 @@ class Funnel(Graph):
 
     def _value_format(self, value):
         """Format value for dual value display."""
-        return super(Funnel, self)._value_format(value and abs(value))
+        pass
 
     def funnel(self, serie):
         """Draw a funnel slice"""

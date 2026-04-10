@@ -650,16 +650,13 @@ class Graph(PublicApi):
     @property
     def all_series(self):
         """Getter for all series (nomal and secondary)"""
-        return self.series + self.secondary_series
+        pass
 
     @property
     def _x_format(self):
         """Return the abscissa value formatter (always unary)"""
         return self.x_value_formatter
 
-    @property
-    def _default_formatter(self):
-        return str
 
     @property
     def _y_format(self):
@@ -671,8 +668,7 @@ class Graph(PublicApi):
         Format value for value display.
         (Varies in type between chart types)
         """
-
-        return self._y_format(value)
+        pass
 
     def _format(self, serie, i):
         """Format the nth value for the serie"""
@@ -837,79 +833,53 @@ class Graph(PublicApi):
     @cached_property
     def _legends(self):
         """Getter for series title"""
-        return [serie.title for serie in self.series]
+        pass
 
     @cached_property
     def _secondary_legends(self):
         """Getter for series title on secondary y axis"""
-        return [serie.title for serie in self.secondary_series]
+        pass
 
     @cached_property
     def _values(self):
         """Getter for series values (flattened)"""
-        return [
-            val for serie in self.series for val in serie.values
-            if val is not None
-        ]
+        pass
 
     @cached_property
     def _secondary_values(self):
         """Getter for secondary series values (flattened)"""
-        return [
-            val for serie in self.secondary_series for val in serie.values
-            if val is not None
-        ]
+        pass
 
     @cached_property
     def _len(self):
         """Getter for the maximum series size"""
-        return max([len(serie.values) for serie in self.all_series] or [0])
+        pass
 
     @cached_property
     def _secondary_min(self):
         """Getter for the minimum series value"""
-        return (
-            self.secondary_range[0]
-            if (self.secondary_range
-                and self.secondary_range[0] is not None) else
-            (min(self._secondary_values) if self._secondary_values else None)
-        )
+        pass
 
     @cached_property
     def _min(self):
         """Getter for the minimum series value"""
-        return (
-            self.range[0] if (self.range and self.range[0] is not None) else
-            (min(self._values) if self._values else None)
-        )
+        pass
 
     @cached_property
     def _max(self):
         """Getter for the maximum series value"""
-        return (
-            self.range[1] if (self.range and self.range[1] is not None) else
-            (max(self._values) if self._values else None)
-        )
+        pass
 
     @cached_property
     def _secondary_max(self):
         """Getter for the maximum series value"""
-        return (
-            self.secondary_range[1]
-            if (self.secondary_range
-                and self.secondary_range[1] is not None) else
-            (max(self._secondary_values) if self._secondary_values else None)
-        )
+        pass
 
     @cached_property
     def _order(self):
         """Getter for the number of series"""
-        return len(self.all_series)
+        pass
 
-    def _x_label_format_if_value(self, label):
-        if not isinstance(label, str):
-            return self._x_format(label)
-        return label
 
     def _compute_x_labels(self):
         self._x_labels = self.x_labels and list(

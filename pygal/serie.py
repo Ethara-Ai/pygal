@@ -35,4 +35,4 @@ class Serie(object):
     @cached_property
     def safe_values(self):
         """Property containing all values that are not None"""
-        return list(filter(lambda x: x is not None, self.values))
+        pass

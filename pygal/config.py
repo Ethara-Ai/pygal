@@ -76,48 +76,31 @@ class Key(object):
     @property
     def is_boolean(self):
         """Return `True` if this parameter is a boolean"""
-        return self.type == bool
+        pass
 
     @property
     def is_numeric(self):
         """Return `True` if this parameter is numeric (int or float)"""
-        return self.type in (int, float)
+        pass
 
     @property
     def is_string(self):
         """Return `True` if this parameter is a string"""
-        return self.type == str
+        pass
 
     @property
     def is_dict(self):
         """Return `True` if this parameter is a mapping"""
-        return self.type == dict
+        pass
 
     @property
     def is_list(self):
         """Return `True` if this parameter is a list"""
-        return self.type == list
+        pass
 
     def coerce(self, value):
         """Cast a string into this key type"""
-        if self.type == Style:
-            return value
-        elif self.type == list:
-            return self.type(
-                map(self.subtype, map(lambda x: x.strip(), value.split(',')))
-            )
-        elif self.type == dict:
-            rv = {}
-            for pair in value.split(','):
-                key, val = pair.split(':')
-                key = key.strip()
-                val = val.strip()
-                try:
-                    rv[key] = self.subtype(val)
-                except Exception:
-                    rv[key] = val
-            return rv
-        return self.type(value)
+        pass
 
 
 class MetaConfig(type):
@@ -160,13 +143,7 @@ class BaseConfig(MetaConfig('ConfigBase', (object, ), {})):
 
     def _update(self, kwargs):
         """Update the config with the given dictionary"""
-        from pygal.util import merge
-        dir_self_set = set(dir(self))
-        merge(
-            self.__dict__,
-            dict([(k, v) for (k, v) in kwargs.items()
-                  if not k.startswith('_') and k in dir_self_set])
-        )
+        pass
 
     def to_dict(self):
         """Export a JSON serializable dictionary of the config"""
@@ -182,7 +159,7 @@ class BaseConfig(MetaConfig('ConfigBase', (object, ), {})):
 
     def copy(self):
         """Copy this config object into another"""
-        return deepcopy(self)
+        pass
 
 
 class CommonConfig(BaseConfig):

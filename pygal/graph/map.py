@@ -35,10 +35,7 @@ class BaseMap(Graph):
     @cached_property
     def _values(self):
         """Getter for series values (flattened)"""
-        return [
-            val[1] for serie in self.series for val in serie.values
-            if val[1] is not None
-        ]
+        pass
 
     def enumerate_values(self, serie):
         """Hook to replace default enumeration on values"""
@@ -52,10 +49,7 @@ class BaseMap(Graph):
         """
         Format value for map value display.
         """
-        return '%s: %s' % (
-            self.area_names.get(self.adapt_code(value[0]), '?'),
-            self._y_format(value[1])
-        )
+        pass
 
     def _plot(self):
         """Insert a map in the chart and apply data on it"""

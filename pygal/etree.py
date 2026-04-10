@@ -52,13 +52,11 @@ class Etree(object):
 
     def to_lxml(self):
         """Force lxml.etree to be used"""
-        self._etree = self._lxml_etree
-        self.lxml = True
+        pass
 
     def to_etree(self):
         """Force xml.etree to be used"""
-        self._etree = self._py_etree
-        self.lxml = False
+        pass
 
 
 etree = Etree()

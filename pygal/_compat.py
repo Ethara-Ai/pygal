@@ -29,8 +29,4 @@ def is_list_like(value):
 
 def timestamp(x):
     """Get a timestamp from a date"""
-    if x.tzinfo is None:
-        # Naive dates to utc
-        x = x.replace(tzinfo=datetime.timezone.utc)
-
-    return x.timestamp()
+    pass

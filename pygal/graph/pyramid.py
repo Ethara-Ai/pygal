@@ -33,7 +33,7 @@ class VerticalPyramid(StackedBar):
 
     def _value_format(self, value):
         """Format value for dual value display."""
-        return super(VerticalPyramid, self)._value_format(value and abs(value))
+        pass
 
     def _get_separated_values(self, secondary=False):
         """Separate values between odd and even series stacked"""

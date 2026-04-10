@@ -93,19 +93,14 @@ class PluginImportFixer(object):
         the load_module function, ie: if it is a ``pygal.maps.*``
         module.
         """
-        if fullname.startswith('pygal.maps.') and hasattr(
-                maps, fullname.split('.')[2]):
-            return self
-        return None
+        pass
 
     def load_module(self, name):
         """
         Load the ``pygal.maps.name`` module from the previously
         loaded plugin
         """
-        if name not in sys.modules:
-            sys.modules[name] = getattr(maps, name.split('.')[2])
-        return sys.modules[name]
+        pass
 
 
 sys.meta_path += [PluginImportFixer()]

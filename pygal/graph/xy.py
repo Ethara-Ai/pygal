@@ -36,34 +36,22 @@ class XY(Line, Dual):
     @cached_property
     def xvals(self):
         """All x values"""
-        return [
-            val[0] for serie in self.all_series for val in serie.values
-            if val[0] is not None
-        ]
+        pass
 
     @cached_property
     def yvals(self):
         """All y values"""
-        return [
-            val[1] for serie in self.series for val in serie.values
-            if val[1] is not None
-        ]
+        pass
 
     @cached_property
     def _min(self):
         """Getter for the minimum series value"""
-        return (
-            self.range[0] if (self.range and self.range[0] is not None) else
-            (min(self.yvals) if self.yvals else None)
-        )
+        pass
 
     @cached_property
     def _max(self):
         """Getter for the maximum series value"""
-        return (
-            self.range[1] if (self.range and self.range[1] is not None) else
-            (max(self.yvals) if self.yvals else None)
-        )
+        pass
 
     def _compute(self):
         """Compute x/y min and max and x/y scale and set labels"""
